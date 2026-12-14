@@ -1,0 +1,155 @@
+# ==============================================================================
+# SignalOps — Declarative ICP, Collector & Playbook Configuration
+# ==============================================================================
+# Customize this single file to adapt SignalOps to any B2B GTM motion, ICP,
+# commercial playbook, and signal-detection rubric. Validated on startup via
+# Pydantic v2 (backend/services/icp_config.py).
+# ==============================================================================
+
+persona:
+  company_name: "Enterprise Cloud & AI Consultancy"
+  target_icp_label: "$1B+ Public Enterprises"
+  min_icp_revenue_billions: 1.0
+  nurture_opener: "Thank you for your interest. We have added you to our public enterprise cloud and AI engineering resource library."
+
+llm:
+  primary_model: "gemini-3.5-flash-lite"
+  fallback_models:
+    - "gemini-3.1-flash-lite"
+    - "gemini-3.8-flash"
+  temperature: 0.15
+  http_timeout_ms: 15000
+  failover_cooldown_seconds: 180
+  input_price_per_million_usd: 0.10
+  output_price_per_million_usd: 0.40
+
+routing_defaults:
+  tier1_cutoff: 82
+  tier2_cutoff: 55
+  weights:
+    revenue_icp: 25
+    legacy_debt: 25
+    gcp_ai: 25
+    buying_trigger: 25
+  pillar_labels:
+    revenue_icp: "Revenue ICP Fit"
+    legacy_debt: "Legacy Modernization"
+    gcp_ai: "Cloud & Enterprise AI"
+    buying_trigger: "Buying Window / Exec"
+  tiers:
+    tier1_name: "Tier 1 (Priority)"
+    tier1_queue: "Enterprise AE + Solutions Architect"
+    tier2_name: "Tier 2 (Warm)"
+    tier2_queue: "SDR Outbound Sequence"
+    tier3_name: "Tier 3 (Nurture / Disqualified)"
+    tier3_queue: "Automated Marketing Nurture"
+
+fast_gate:
+  blocked_email_domains:
+    - "gmail.com"
+    - "yahoo.com"
+    - "outlook.com"
+    - "hotmail.com"
+    - "icloud.com"
+    - "me.com"
+    - "aol.com"
+    - "proton.me"
+    - "protonmail.com"
+    - "live.com"
+    - "msn.com"
+    - "ymail.com"
+  blocked_tld_suffixes:
+    - ".edu"
+  blocked_title_keywords:
+    - "student"
+    - "intern"
+    - "undergraduate"
+    - "graduate student"
+    - "phd candidate"
+    - "masters candidate"
+    - "freelancer"
+    - "job seeker"
+    - "unemployed"
+    - "bootcamp"
+
+collectors:
+  timeout_seconds: 12.0
+  max_results_per_query: 6
+  tavily_queries:
+    - bucket: "exec_trigger"
+      primary: '{subject} CTO CIO "Chief AI Officer" AI strategy executive'
+      time_range: "year"
+      fallback: '{subject} "Chief Technology Officer" "Chief Information Officer" "Chief AI Officer" AI'
+    - bucket: "gcp_cloud"
+      primary: '"{brand}" "Google Cloud" BigQuery "Vertex AI"'
+      primary_ambiguous: '{anchor} "Google Cloud" BigQuery "Vertex AI"'
+      time_range: null
+      fallback: '"{brand}" "Google Cloud"'
+      fallback_ambiguous: null
+    - bucket: "ai_initiative"
+      primary: '{subject} Gemini "Vertex AI" "generative AI" "agentic AI"'
+      time_range: "year"
+      fallback: '{subject} "generative AI" Gemini AI platform deployment'
+    - bucket: "legacy_debt"
+      primary: '{subject} mainframe COBOL SAP "legacy modernization" "cloud migration"'
+      time_range: null
+      fallback: null
+
+plays:
+  legacy_modernization:
+    name: "Legacy Modernization — Fixed-Bid Migration PoV"
+    short_label: "Legacy Mod"
+    pitch_focus: "fixed-bid automated legacy, mainframe, and ERP modernization"
+  cloud_ai_cosell:
+    name: "Cloud & Generative AI Co-Sell"
+    short_label: "Cloud & AI"
+    pitch_focus: "joint Google Cloud, Vertex AI, and enterprise generative AI delivery"
+  enterprise_automation:
+    name: "Full Enterprise Automation (Custom Enterprise AI)"
+    short_label: "Enterprise AI"
+    pitch_focus: "fixed-bid production enterprise AI automation"
+  nurture:
+    name: "Auto-Disqualify / Nurture"
+    short_label: "Nurture"
+    pitch_focus: "self-serve nurture resources"
+
+guardrails:
+  freshness_days:
+    exec_trigger: 365
+    ai_initiative: 730
+    infrastructure: 1825
+  max_opener_chars: 260
+  banned_buzzwords:
+    - "synergy"
+    - "leverage"
+    - "delve"
+    - "cutting-edge"
+    - "game-changer"
+    - "revolutionize"
+    - "seamless"
+    - "holistic"
+    - "unlock"
+    - "transformative"
+  forbidden_topics:
+    when_legacy_absent:
+      - pattern: '\bcobol\b'
+        label: "COBOL"
+      - pattern: '\bmainframe\w*\b'
+        label: "mainframe"
+      - pattern: '\blegacy\s+modernization\b'
+        label: "legacy modernization"
+      - pattern: '\blegacy\s+code\w*\b'
+        label: "legacy code"
+    when_gcp_absent:
+      - pattern: '\bgoogle\s+cloud\b'
+        label: "Google Cloud"
+      - pattern: '\bgcp\b'
+        label: "GCP"
+      - pattern: '\bvertex\s+ai\b'
+        label: "Vertex AI"
+      - pattern: '\bbigquery\b'
+        label: "BigQuery"
+      - pattern: '\bgemini\s+enterprise\b'
+        label: "Gemini Enterprise"
+      - pattern: '\bco-sell\b'
+        label: "co-sell"
