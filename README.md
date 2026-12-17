@@ -6,6 +6,16 @@
 
 ---
 
+## Live Console Screenshots
+
+### Tier-1 Enterprise Brief, Deterministic 4×25 Scoring, HubSpot Sync & Slack Alert
+![Tier-1 Enterprise Brief and CRM Sync](docs/screenshot-tier1-brief.jpg)
+
+### Autonomous HubSpot Auto-Watcher & `<2s` Non-ICP Fast Gate (`$0.00` Spend)
+![Full RevOps Console and Non-ICP Fast Gate](docs/screenshot-fast-gate.jpg)
+
+---
+
 ## The Problem Solved
 
 B2B enterprise sales and presales teams routinely spend **4–6 hours per account** stitching together SEC 10-K filings, C-suite hiring news, and cloud/infrastructure job signals into static documents that never update CRM fields, never drive routing, and never alert Account Executives. Meanwhile, inbound web forms mix Fortune 500 executives with personal/student emails that degrade AE speed-to-lead SLAs.
